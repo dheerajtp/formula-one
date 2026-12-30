@@ -173,6 +173,10 @@ async function writeIndex(index) {
 }
 
 main().catch((error) => {
-  console.error(error instanceof LockedError ? `\n${error.message}` : error);
+if (error instanceof LockedError) {
+    console.log(`\n${error.message}`);
+    process.exit(0);
+  }
+  console.error(error);
   process.exit(1);
 });
